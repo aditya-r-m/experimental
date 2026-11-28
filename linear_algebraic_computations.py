@@ -1462,7 +1462,7 @@ class Projection(Scene):
         self.play(
             *(Create(arrow) for arrow in arrows)
         )
-        for _ in range(4):
+        for _ in range(3):
             q = m @ q
             new_arrow_q0 = self.get_arrow((0, 0), (q[0][0], q[1][0]), CS[-2])
             new_arrow_q1 = self.get_arrow((0, 0), (q[0][1], q[1][1]), CS[-1])
@@ -1505,7 +1505,6 @@ class Projection(Scene):
             FadeOut(brace),
             FadeOut(label),
         )
-        self.add_sound("4_2")
         tex = VGroup(
             MathTex(r"R^{-1} = "),
             Matrix([
@@ -1520,6 +1519,7 @@ class Projection(Scene):
         self.play(Write(tex))
         self.play(Write(tex_s))
         self.wait(4)
+        self.add_sound("4_2")
         self.play(FadeOut(*(obj for obj in self.mobjects if obj != title)))
         tex_h = MathTex(r"Q = A R^{-1} \implies A = Q R").shift(UP)
         tex = VGroup(
@@ -1540,7 +1540,7 @@ class Projection(Scene):
         self.play(
             ReplacementTransform(tex[2].get_entries()[1], MathTex(r"\frac{-d}{xy}").move_to(tex[2].get_entries()[1])),
         )
-        self.wait(4)
+        self.wait(8)
         self.play(FadeOut(*(obj for obj in self.mobjects if obj != title)))
 
         self.add_sound("4_3")
@@ -1548,7 +1548,7 @@ class Projection(Scene):
         self.play(Write(tex_i))
         tex = MathTex(r"A^1 = Q_0 R_0")
         self.play(Write(tex))
-        for i in range(1,5):
+        for i in range(1,4):
             tex_n = MathTex(rf"A^{str(i+1)}= "
                 + ("Q_0 R_0")
                 + " ".join((f"Q_{u}" for u in range(i)))

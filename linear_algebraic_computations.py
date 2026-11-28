@@ -1601,6 +1601,11 @@ class Projection(Scene):
                     ])
                 )
                 tex = tex_n
+        self.play(*(
+            x.animate.set_opacity(0.5)
+            for x in tex[0][3 + (len(tex[0]) - 3) // 2:]
+        ))
+        self.wait(4)
 
     def play_svd(self, title):
         self.play(Create(self.axes), Create(self.unit_circle))

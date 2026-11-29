@@ -1462,7 +1462,7 @@ class Projection(Scene):
         self.play(
             *(Create(arrow) for arrow in arrows)
         )
-        for _ in range(3):
+        for i in range(3):
             q = m @ q
             new_arrow_q0 = self.get_arrow((0, 0), (q[0][0], q[1][0]), CS[-2])
             new_arrow_q1 = self.get_arrow((0, 0), (q[0][1], q[1][1]), CS[-1])
@@ -1477,6 +1477,7 @@ class Projection(Scene):
                 ReplacementTransform(arrow_q1, new_arrow_q1),
                 FadeOut(angle),
             )
+            if not i: self.wait(4)
             arrow_q0 = new_arrow_q0
             arrow_q1 = new_arrow_q1
             q, r = qr(q)
@@ -1531,6 +1532,7 @@ class Projection(Scene):
         ).arrange(RIGHT).move_to(LEFT*4).next_to(tex_h, DOWN)
         self.play(Write(tex_h))
         self.play(Write(tex))
+        self.wait(4)
         self.play(
             ReplacementTransform(tex[2].get_entries()[3], MathTex(r"\frac{1}{y}").move_to(tex[2].get_entries()[3])),
         )

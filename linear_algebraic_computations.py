@@ -1462,7 +1462,7 @@ class Projection(Scene):
         self.play(
             *(Create(arrow) for arrow in arrows)
         )
-        for i in range(3):
+        for i in range(4):
             q = m @ q
             new_arrow_q0 = self.get_arrow((0, 0), (q[0][0], q[1][0]), CS[-2])
             new_arrow_q1 = self.get_arrow((0, 0), (q[0][1], q[1][1]), CS[-1])
@@ -1477,7 +1477,10 @@ class Projection(Scene):
                 ReplacementTransform(arrow_q1, new_arrow_q1),
                 FadeOut(angle),
             )
-            if not i: self.wait(4)
+            if i == 0: self.wait(4)
+            if i == 2:
+                self.add_sound("4_1_1")
+                self.wait(4)
             arrow_q0 = new_arrow_q0
             arrow_q1 = new_arrow_q1
             q, r = qr(q)

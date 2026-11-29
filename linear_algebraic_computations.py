@@ -1412,7 +1412,7 @@ class Projection(Scene):
                     V[:, j] -= R[i, j] * Q[:, i]
             return Q, R
 
-        self.add_sound("4_1")
+        self.add_sound("4_1_0")
         tex_0 = VGroup(
             Matrix([["u","v"]], h_buff=0.6),
             MathTex(r"\leftarrow A"),
@@ -1506,6 +1506,7 @@ class Projection(Scene):
             FadeOut(brace),
             FadeOut(label),
         )
+        self.add_sound("4_1_2")
         tex = VGroup(
             MathTex(r"R^{-1} = "),
             Matrix([

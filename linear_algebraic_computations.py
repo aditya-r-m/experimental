@@ -1419,7 +1419,7 @@ class Projection(Scene):
             Matrix([["u","v"]], h_buff=0.6),
         ).arrange(RIGHT, buff=0.2).move_to(LEFT*4 + UP*0.5)
         tex_0[0].set_column_colors(*CS[2:])
-        tex_0[1][0][1].set_color_by_gradient(CS[:2])
+        tex_0[1][0][1].set_color_by_gradient([CS[0]]*16 + [CS[1]]*16)
         tex_0[2].set_column_colors(*CS[2:])
         tex_1 = VGroup(
             Matrix([["u","v"]], h_buff=0.6),

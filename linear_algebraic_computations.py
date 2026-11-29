@@ -1523,7 +1523,7 @@ class Projection(Scene):
         tex_s = MathTex(r"s = \frac{1}{\sqrt{v_{u^\perp}^T \ v_{u^\perp}}}, \ v_{u^\perp} = v - \frac{u^T v}{u^T u} u").next_to(tex, DOWN)
         self.play(Write(tex))
         self.play(Write(tex_s))
-        self.wait(4)
+        self.wait(8)
         self.add_sound("4_2")
         self.play(FadeOut(*(obj for obj in self.mobjects if obj != title)))
         tex_h = MathTex(r"Q = A R^{-1} \implies A = Q R").shift(UP)

@@ -1619,26 +1619,26 @@ class Projection(Scene):
         tex_1 = MathTex(r"A^T A = V \Sigma V^T")
 
     def construct(self):
-        selected_chapter = 4
+        selected_chapter = 5
         Text.set_default(font_size=24)
         MathTex.set_default(font_size=36)
         self.axes = Axes(x_range=[-4, 4, 1], y_range=[-4, 4, 1], x_length=8, y_length=8).move_to(RIGHT*3)
         self.origin = self.axes.c2p(0, 0)
         self.unit_circle = self.get_circle((0, 0), 1, LIGHT_GRAY)
         title_texts, title_arrows = self.get_titles()
-        if selected_chapter == 0:
-            self.add_sound("0_i")
-            self.play_introduction()
-            self.wait(8)
-            self.play(FadeOut(*(obj for obj in self.mobjects)))
-        self.add_sound(f"{selected_chapter}_0")
-        self.play(
-            *(Write(title_text) for title_text in title_texts),
-            *(GrowArrow(title_arrow) for title_arrow in title_arrows),
-        )
-        self.wait(8)
-        if selected_chapter == 3: self.wait(8)
-        self.play(FadeOut(*(obj for obj in self.mobjects if obj != title_texts[selected_chapter])))
+        # if selected_chapter == 0:
+        #     self.add_sound("0_i")
+        #     self.play_introduction()
+        #     self.wait(8)
+        #     self.play(FadeOut(*(obj for obj in self.mobjects)))
+        # self.add_sound(f"{selected_chapter}_0")
+        # self.play(
+        #     *(Write(title_text) for title_text in title_texts),
+        #     *(GrowArrow(title_arrow) for title_arrow in title_arrows),
+        # )
+        # self.wait(8)
+        # if selected_chapter == 3: self.wait(8)
+        # self.play(FadeOut(*(obj for obj in self.mobjects if obj != title_texts[selected_chapter])))
         self.play(title_texts[selected_chapter].animate.scale(1.5).to_edge(UP+LEFT))
         if selected_chapter == 0: self.play_rotation_matrix(title_texts[selected_chapter])
         if selected_chapter == 1: self.play_projection_covector(title_texts[selected_chapter])

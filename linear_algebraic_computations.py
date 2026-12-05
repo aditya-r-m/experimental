@@ -1623,8 +1623,6 @@ class Projection(Scene):
             lines.append(self.get_line((0, 0), (x, y), c, 0.5))
         self.play(*(Create(line) for line in lines))
         transformation = [[0.8, -0.8],[0.8, 1.2]]
-        matrix_transformed = Matrix(transformation).move_to(LEFT*5)
-        matrix_transformed.set_column_colors(*CS)
         lines_transformed = []
         for t in range(32):
             theta = 2*PI*t/32
@@ -1639,7 +1637,6 @@ class Projection(Scene):
             c = (abs(x)*CS[0] + abs(y)*CS[1])/(abs(x)+abs(y))
             x_u, y_u = transformation[0][0]*x + transformation[0][1]*y, transformation[1][0]*x + transformation[1][1]*y
             arrows_transformed.append(self.get_arrow((x, y), (x_u, y_u), c))
-        _, eigen_vectors = np.linalg.eig(np.array(transformation))
         self.play(
             *(ReplacementTransform(line, line_transformed) for (line, line_transformed) in zip(lines, lines_transformed)),
             *(GrowArrow(arrow_transformed) for arrow_transformed in arrows_transformed),
@@ -1667,7 +1664,41 @@ class Projection(Scene):
         for tex in texs[3:]:
             self.play(Write(tex))
             self.wait()
-        # TODO : SVD based alignment
+
+        def svd(A):
+            U, S, Vt = np.linalg.svd(A, full_matrices=False)
+            if np.linalg.det(U) < 0:
+                U[:, 1] *= -1
+                S[1] *= -1
+            if np.linalg.det(Vt) < 0:
+                Vt[1, :] *= -1
+                S[1] *= -1
+            return U, np.diag(S), Vt
+
+        U, S, Vh = svd(transformation)
+        self.play(*(Create(line) for line in lines))
+        for transformation in [S @ Vh, Vh]:
+            lines_transformed = []
+            for t in range(32):
+                theta = 2*PI*t/32
+                x, y = 4*math.cos(theta), 4*math.sin(theta)
+                c = (abs(x)*CS[0] + abs(y)*CS[1])/(abs(x)+abs(y))
+                x, y = transformation[0][0]*x + transformation[0][1]*y, transformation[1][0]*x + transformation[1][1]*y
+                lines_transformed.append(self.get_line((0, 0), (x, y), c, stroke_opacity=0.5))
+            arrows_transformed = []
+            for t in range(16):
+                theta = 2*PI*t/16
+                x, y = math.cos(theta), math.sin(theta)
+                c = (abs(x)*CS[0] + abs(y)*CS[1])/(abs(x)+abs(y))
+                x_u, y_u = transformation[0][0]*x + transformation[0][1]*y, transformation[1][0]*x + transformation[1][1]*y
+                arrows_transformed.append(self.get_arrow((x, y), (x_u, y_u), c))
+            self.play(
+                *(ReplacementTransform(line, line_transformed) for (line, line_transformed) in zip(lines, lines_transformed)),
+                *(ReplacementTransform(arrow, arrow_transformed) for (arrow, arrow_transformed) in zip(arrows, arrows_transformed)),
+            )
+            lines = lines_transformed
+            arrows = arrows_transformed
+            self.wait()
 
     def construct(self):
         selected_chapter = 5

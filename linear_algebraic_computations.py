@@ -1677,6 +1677,8 @@ class Projection(Scene):
 
         U, S, Vh = svd(transformation)
         self.play(*(Create(line) for line in lines))
+        lines = lines_transformed
+        arrows = arrows_transformed
         for transformation in [S @ Vh, Vh]:
             lines_transformed = []
             for t in range(32):

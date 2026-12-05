@@ -1615,8 +1615,16 @@ class Projection(Scene):
 
     def play_svd(self, title):
         self.play(Create(self.axes), Create(self.unit_circle))
-        tex_0 = MathTex(r"A A^T = U \Sigma U^T")
-        tex_1 = MathTex(r"A^T A = V \Sigma V^T")
+        texs = VGroup(
+            MathTex(r"A A^T = Q_0 \Lambda_0 Q_0^T"),
+            MathTex(r"A^T A = Q_1 \Lambda_1 Q_1^T"),
+            MathTex(r"\implies A = Q_0 X Q_1^T"),
+            MathTex(r"\implies X_i \perp X_j \ \forall i \neq j"),
+            MathTex(r"\implies A = Q_0 \Lambda Q_1^T"),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to(LEFT*4)
+        for tex in texs:
+            self.play(Write(tex))
+            self.wait()
 
     def construct(self):
         selected_chapter = 5

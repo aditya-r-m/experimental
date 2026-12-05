@@ -1667,6 +1667,7 @@ class Projection(Scene):
         for tex in texs[3:]:
             self.play(Write(tex))
             self.wait()
+        # TODO : SVD based alignment
 
     def construct(self):
         selected_chapter = 5

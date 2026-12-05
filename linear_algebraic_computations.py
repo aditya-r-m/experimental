@@ -1622,8 +1622,20 @@ class Projection(Scene):
             MathTex(r"\implies X X^T = \Lambda_0"),
             MathTex(r"\implies X_i \perp X_j \ \forall i \neq j"),
             MathTex(r"\implies A = Q_0 \Lambda Q_1^T"),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to(LEFT*4)
-        for tex in texs:
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(LEFT*4)
+        for tex in texs[:3]:
+            self.play(Write(tex))
+            self.wait()
+        self.play(
+            Create(Underline(texs[0][0][4:6], color=CS[-1])),
+            Create(Underline(texs[2][0][4:6], color=CS[-1])),
+        )
+        self.play(
+            Create(Underline(texs[1][0][8:], color=CS[-2])),
+            Create(Underline(texs[2][0][7:], color=CS[-2])),
+        )
+        self.wait()
+        for tex in texs[3:]:
             self.play(Write(tex))
             self.wait()
 
